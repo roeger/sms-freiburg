@@ -36,7 +36,7 @@ class SMSFreiburgClient:
         browser.element("#ID_PASSWORD").should(be.visible).type(password)
         browser.element("#ID_LOGIN").should(be.visible).click()
 
-        speiseplan_link = browser.element('a[title="Speiseplan"]')
+        speiseplan_link = browser.element('a[title="Einzelbestellung"]')
         error_box = browser.element(".Login_InfoBox.InfoBox_Error")
 
         # Wait until the login either succeeded or produced an error.
@@ -182,7 +182,7 @@ class SMSFreiburgClient:
         browser.open(URL)
 
         self._login(self.username, self.password)
-        browser.element('a[title="Speiseplan"]').click()
+        browser.element('a[title="Einzelbestellung"]').click()
         browser.element("table.Table_Standard").should(be.present)
 
         all_meals = {}
